@@ -48,6 +48,8 @@ def main(input_fn=input, output_fn=print):
             # RECORD
         except (EOFError, KeyboardInterrupt):
             return
+        except ZeroDivisionError:
+            output_fn("Ошибка: деление на ноль")
         # HANDLERS
 
 
