@@ -50,6 +50,8 @@ def main(input_fn=input, output_fn=print):
             return
         except ZeroDivisionError:
             output_fn("Ошибка: деление на ноль")
+        except ValueError:
+            output_fn("Ошибка: нужно ввести число")
         # HANDLERS
 
 
