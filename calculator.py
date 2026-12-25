@@ -30,8 +30,6 @@ def sqrt(a):
     return math.sqrt(a)
 
 
-# EXTRA_FUNCTIONS
-
 def calculate(a, operation, b=None):
     if operation == "+":
         return add(a, b)
@@ -45,7 +43,6 @@ def calculate(a, operation, b=None):
         return power(a, b)
     if operation == "sqrt":
         return sqrt(a)
-    # EXTRA_DISPATCH
     raise ValueError("Неизвестная операция")
 
 
@@ -63,7 +60,6 @@ def main(input_fn=input, output_fn=print):
                 history.clear()
                 output_fn("История очищена")
                 continue
-            # COMMANDS
             if operation not in ("+", "-", "*", "/", "**", "sqrt"):
                 output_fn("Ошибка: неизвестная операция")
                 continue
@@ -78,7 +74,6 @@ def main(input_fn=input, output_fn=print):
             output_fn("Ошибка: деление на ноль")
         except ValueError as error:
             output_fn(f"Ошибка: {error}")
-        # HANDLERS
 
 
 if __name__ == "__main__":  # pragma: no cover
