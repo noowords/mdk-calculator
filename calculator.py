@@ -39,12 +39,15 @@ def calculate(a, operation, b=None):
 
 
 def main(input_fn=input, output_fn=print):
-    # STATE
+    history = []
     while True:
         try:
             operation = input_fn("Операция (+, -, *, /) или exit: ").strip()
             if operation == "exit":
                 return
+            if operation == "history":
+                output_fn("\n".join(history) if history else "История пуста")
+                continue
             # COMMANDS
             if operation not in ("+", "-", "*", "/", "**"):
                 output_fn("Ошибка: неизвестная операция")
@@ -53,7 +56,7 @@ def main(input_fn=input, output_fn=print):
             b = float(input_fn("Второе число: "))
             result = calculate(a, operation, b)
             output_fn(f"Результат: {result}")
-            # RECORD
+            history.append(f"{a} {operation} {b} = {result}")
         except (EOFError, KeyboardInterrupt):
             return
         except ZeroDivisionError:
