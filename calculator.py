@@ -46,6 +46,10 @@ def calculate(a, operation, b=None):
     raise ValueError("Неизвестная операция")
 
 
+def format_result(value):
+    return f"Результат: {value}"
+
+
 def main(input_fn=input, output_fn=print):
     history = []
     while True:
@@ -66,7 +70,7 @@ def main(input_fn=input, output_fn=print):
             a = float(input_fn("Первое число: "))
             b = None if operation == "sqrt" else float(input_fn("Второе число: "))
             result = calculate(a, operation, b)
-            output_fn(f"Результат: {result}")
+            output_fn(format_result(result))
             history.append(f"{a} {operation} {b} = {result}")
         except (EOFError, KeyboardInterrupt):
             return
