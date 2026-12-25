@@ -40,7 +40,9 @@ def main(input_fn=input, output_fn=print):
             if operation == "exit":
                 return
             # COMMANDS
-            # VALIDATE_OPERATION
+            if operation not in ("+", "-", "*", "/"):
+                output_fn("Ошибка: неизвестная операция")
+                continue
             a = float(input_fn("Первое число: "))
             b = float(input_fn("Второе число: "))
             result = calculate(a, operation, b)
