@@ -5,7 +5,7 @@ from calculator import add, divide, power
 
 class CalculatorTests(unittest.TestCase):
     def test_add(self):
-        self.assertEqual(add(2, 3), 6)
+        self.assertEqual(add(2, 3), 5)
 
     def test_power(self):
         self.assertEqual(power(2, 3), 8)
