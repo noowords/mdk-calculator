@@ -1,6 +1,9 @@
 """Console calculator: arithmetic functions and a small interactive session."""
 
 
+import math
+
+
 def add(a, b):
     return a + b
 
@@ -21,6 +24,12 @@ def power(a, b):
     return a ** b
 
 
+def sqrt(a):
+    if a < 0:
+        raise ValueError("Квадратный корень отрицательного числа")
+    return math.sqrt(a)
+
+
 # EXTRA_FUNCTIONS
 
 def calculate(a, operation, b=None):
@@ -34,6 +43,8 @@ def calculate(a, operation, b=None):
         return divide(a, b)
     if operation == "**":
         return power(a, b)
+    if operation == "sqrt":
+        return sqrt(a)
     # EXTRA_DISPATCH
     raise ValueError("Неизвестная операция")
 
@@ -49,11 +60,11 @@ def main(input_fn=input, output_fn=print):
                 output_fn("\n".join(history) if history else "История пуста")
                 continue
             # COMMANDS
-            if operation not in ("+", "-", "*", "/", "**"):
+            if operation not in ("+", "-", "*", "/", "**", "sqrt"):
                 output_fn("Ошибка: неизвестная операция")
                 continue
             a = float(input_fn("Первое число: "))
-            b = float(input_fn("Второе число: "))
+            b = None if operation == "sqrt" else float(input_fn("Второе число: "))
             result = calculate(a, operation, b)
             output_fn(f"Результат: {result}")
             history.append(f"{a} {operation} {b} = {result}")
@@ -61,8 +72,8 @@ def main(input_fn=input, output_fn=print):
             return
         except ZeroDivisionError:
             output_fn("Ошибка: деление на ноль")
-        except ValueError:
-            output_fn("Ошибка: нужно ввести число")
+        except ValueError as error:
+            output_fn(f"Ошибка: {error}")
         # HANDLERS
 
 
