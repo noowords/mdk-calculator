@@ -1,5 +1,5 @@
 [run]
-source = calculator
+source = calculator,division_case
 branch = True
 
 [report]
