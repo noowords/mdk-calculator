@@ -17,6 +17,10 @@ def divide(a, b):
     return a / b
 
 
+def power(a, b):
+    return a ** b
+
+
 # EXTRA_FUNCTIONS
 
 def calculate(a, operation, b=None):
@@ -28,6 +32,8 @@ def calculate(a, operation, b=None):
         return multiply(a, b)
     if operation == "/":
         return divide(a, b)
+    if operation == "**":
+        return power(a, b)
     # EXTRA_DISPATCH
     raise ValueError("Неизвестная операция")
 
@@ -40,7 +46,7 @@ def main(input_fn=input, output_fn=print):
             if operation == "exit":
                 return
             # COMMANDS
-            if operation not in ("+", "-", "*", "/"):
+            if operation not in ("+", "-", "*", "/", "**"):
                 output_fn("Ошибка: неизвестная операция")
                 continue
             a = float(input_fn("Первое число: "))
