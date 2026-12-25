@@ -59,6 +59,10 @@ def main(input_fn=input, output_fn=print):
             if operation == "history":
                 output_fn("\n".join(history) if history else "История пуста")
                 continue
+            if operation == "clear":
+                history.clear()
+                output_fn("История очищена")
+                continue
             # COMMANDS
             if operation not in ("+", "-", "*", "/", "**", "sqrt"):
                 output_fn("Ошибка: неизвестная операция")
